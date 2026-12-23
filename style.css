@@ -3,3 +3,22 @@
 @media(max-width:850px){.header{padding:0 5%;}.nav{gap:17px}.wrap,.section,.work-section{width:90%}.skills{grid-template-columns:repeat(2,1fr)}.project{grid-template-columns:1fr}.project-info{padding:25px}.gallery{width:100%}.hero{grid-template-columns:1fr;min-height:auto;padding-top:70px}.hero-mark{grid-row:1;justify-self:center;width:min(360px,90%)}.hero-copy{grid-row:2}.intro{margin-top:25px}.hero-index{bottom:14px}.section{padding-top:75px;padding-bottom:75px}}
 @media(max-width:620px){.header{height:66px}.nav{display:none;position:absolute;top:65px;left:0;right:0;padding:22px 7%;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open{display:flex}.menu-toggle{display:block}.controls{gap:4px}.hero{padding-bottom:65px}h1{font-size:75px;letter-spacing:-5px}.hero h2{font-size:17px}.hero-text{font-size:13px}.location{font-size:8px;gap:8px;flex-wrap:wrap}.about-grid,.cv-section{grid-template-columns:1fr;gap:25px}.about-grid h2,.section-heading h2,.cv-section h2{font-size:40px}.facts{gap:15px;flex-wrap:wrap}.facts small{font-size:7px}.skills{grid-template-columns:1fr 1fr;gap:20px}.section-heading{align-items:flex-start;flex-direction:column}.project-info{padding:22px 19px}.project-info h3{font-size:22px}.project-meta{font-size:7px}.timeline article{grid-template-columns:1fr;gap:8px}.contact-section h2{font-size:58px}.email{font-size:14px}.socials{flex-wrap:wrap;gap:16px}.socials span{width:100%;margin:0}footer{padding:22px 5%;gap:12px;flex-wrap:wrap}body[dir="rtl"] .timeline article{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+/* Hero hierarchy and bilingual technical typography */
+.hero{display:block;min-height:0;padding-top:100px;padding-bottom:95px}
+.hero-copy{max-width:760px}
+.hero h1{font-size:clamp(58px,8vw,100px);line-height:1.05;letter-spacing:-5px;margin:0 0 22px;direction:ltr;text-align:start;unicode-bidi:isolate}
+.hero h1 span{color:var(--ink)}
+.hero h1 .name-first{color:var(--accent)}
+.hero .eyebrow{margin:0 0 18px;direction:rtl}
+.hero-mark{width:230px;max-width:230px;margin:0 0 12px;justify-self:auto}
+.hero-mark svg{display:block}
+.hero h2{font-size:20px;font-weight:600;margin:0 0 8px}
+.hero-text{max-width:590px;margin:8px 0 22px}
+.hero .location{margin-top:40px}
+.role-note{border-inline-start:2px solid var(--accent);padding-inline-start:12px;color:var(--accent)!important;font-weight:600}
+.tags span[dir="ltr"],[dir="ltr"]{unicode-bidi:isolate;text-align:left}
+.project-info p{unicode-bidi:plaintext}
+.project-info p[dir="ltr"],.skills p[dir="ltr"]{direction:ltr;text-align:left}
+body[dir="rtl"] .hero-mark{justify-self:auto}
+body[dir="rtl"] .hero h1{text-align:right;direction:ltr}
+@media(max-width:850px){.hero{padding-top:70px}.hero-mark{width:190px;max-width:190px}}
