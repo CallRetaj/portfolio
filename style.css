@@ -22,3 +22,15 @@
 body[dir="rtl"] .hero-mark{justify-self:auto}
 body[dir="rtl"] .hero h1{text-align:right;direction:ltr}
 @media(max-width:850px){.hero{padding-top:70px}.hero-mark{width:190px;max-width:190px}}
+
+/* Correct name rendering and language-specific alignment */
+.hero h1{direction:ltr;text-align:left;unicode-bidi:isolate}
+.hero h1 span{unicode-bidi:isolate}
+body[dir="rtl"] .hero h1{direction:ltr;text-align:left}
+body[dir="ltr"]{text-align:left}
+body[dir="ltr"] .hero-copy,body[dir="ltr"] .about-copy,body[dir="ltr"] .project-info,body[dir="ltr"] .timeline article>div{ text-align:left }
+body[dir="ltr"] .hero .eyebrow{direction:ltr}
+body[dir="ltr"] .section-top,body[dir="ltr"] .project-meta{direction:ltr}
+body[dir="ltr"] .project-meta{justify-content:space-between}
+body[dir="ltr"] .hero-mark{justify-self:end}
+body[dir="rtl"] .hero-mark{justify-self:start}
