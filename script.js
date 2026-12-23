@@ -10,7 +10,7 @@ function setLanguage(next){
  body.dir=next==='ar'?'rtl':'ltr';
  document.documentElement.lang=next;
  document.documentElement.dir=body.dir;
- document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.textContent=el.dataset[next];});
+ document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.innerHTML=el.dataset[next];});
  langToggle.textContent=next==='en'?'عربي':'English';
  langToggle.setAttribute('aria-label',next==='en'?'Switch to Arabic':'Switch to English');
 }
