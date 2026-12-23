@@ -1,78 +1,31 @@
-const themeToggle = document.getElementById('themeToggle');
-const menuToggle = document.getElementById('menuToggle');
-const nav = document.getElementById('nav');
-
-themeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('light');
-  const isLight = document.body.classList.contains('light');
-  themeToggle.querySelector('.theme-icon').textContent = isLight ? '☾' : '☼';
-  themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+const body=document.body;
+const langToggle=document.getElementById('langToggle');
+const themeToggle=document.getElementById('themeToggle');
+const menuToggle=document.getElementById('menuToggle');
+const nav=document.getElementById('nav');
+let language='en';
+function setLanguage(next){
+ language=next;
+ body.lang=next;
+ body.dir=next==='ar'?'rtl':'ltr';
+ document.documentElement.lang=next;
+ document.documentElement.dir=body.dir;
+ document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.textContent=el.dataset[next];});
+ langToggle.textContent=next==='en'?'عربي':'English';
+ langToggle.setAttribute('aria-label',next==='en'?'Switch to Arabic':'Switch to English');
+}
+langToggle.addEventListener('click',()=>setLanguage(language==='en'?'ar':'en'));
+themeToggle.addEventListener('click',()=>{body.classList.toggle('dark');themeToggle.textContent=body.classList.contains('dark')?'☀':'◐';});
+menuToggle.addEventListener('click',()=>{nav.classList.toggle('open');menuToggle.textContent=nav.classList.contains('open')?'×':'☰';});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuToggle.textContent='☰';}));
+document.querySelectorAll('[data-gallery]').forEach(gallery=>{
+ const images=[...gallery.querySelectorAll('.slides img')],dots=gallery.querySelector('.dots');
+ let active=0;
+ const controls=images.map((_,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' active':'');b.type='button';b.setAttribute('aria-label','Show image '+(i+1));b.addEventListener('click',()=>show(i));dots.appendChild(b);return b;});
+ function show(i){active=(i+images.length)%images.length;images.forEach((img,n)=>img.classList.toggle('active',n===active));controls.forEach((dot,n)=>dot.classList.toggle('active',n===active));}
+ gallery.querySelector('.prev').addEventListener('click',()=>show(active-1));
+ gallery.querySelector('.next').addEventListener('click',()=>show(active+1));
+ if(images.length<2){gallery.querySelectorAll('button').forEach(b=>b.hidden=true);dots.hidden=true;}
 });
-
-menuToggle.addEventListener('click', () => {
-  nav.classList.toggle('open');
-  menuToggle.textContent = nav.classList.contains('open') ? '×' : '☰';
-});
-
-nav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuToggle.textContent = '☰';
-  });
-});
-
-// Reveal sections gently as they enter the viewport.
-const revealTargets = document.querySelectorAll('.section-heading, .skill-card, .project-card, .timeline-item, .certificate');
-revealTargets.forEach(el => el.classList.add('reveal'));
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-revealTargets.forEach(el => observer.observe(el));
-
-
-// Independent image carousel for each project.
-document.querySelectorAll('[data-gallery]').forEach(gallery => {
-  const slides = [...gallery.querySelectorAll('.gallery-slide')];
-  const dotsWrap = gallery.querySelector('.gallery-dots');
-  const prev = gallery.querySelector('.gallery-prev');
-  const next = gallery.querySelector('.gallery-next');
-  let current = 0;
-  let available = slides.filter(slide => {
-    const img = slide.querySelector('img');
-    if (!img) return false;
-    img.addEventListener('load', () => gallery.classList.add('has-images'));
-    img.addEventListener('error', () => {
-      slide.classList.add('image-missing');
-      img.style.display = 'none';
-    });
-    return true;
-  });
-  const dots = slides.map((slide, index) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'gallery-dot' + (index === 0 ? ' is-active' : '');
-    dot.setAttribute('aria-label', `Show image ${index + 1}`);
-    dot.addEventListener('click', () => show(index));
-    dotsWrap.appendChild(dot);
-    return dot;
-  });
-  function show(index) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
-    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
-  }
-  prev.addEventListener('click', () => show(current - 1));
-  next.addEventListener('click', () => show(current + 1));
-  // Hide navigation when the project has only one image slot in a future edit.
-  if (slides.length < 2) { prev.hidden = true; next.hidden = true; dotsWrap.hidden = true; }
-  // Check already-cached images.
-  slides.forEach(slide => {
-    const img = slide.querySelector('img');
-    if (img && img.complete && img.naturalWidth > 0) gallery.classList.add('has-images');
-  });
-});
+const reveal=document.querySelectorAll('.section-top,.skills>div,.project,.timeline article,.cv-actions');
+if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.08});reveal.forEach(el=>{el.classList.add('reveal');io.observe(el);});}
