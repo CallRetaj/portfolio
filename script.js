@@ -3,7 +3,7 @@ const langToggle=document.getElementById('langToggle');
 const themeToggle=document.getElementById('themeToggle');
 const menuToggle=document.getElementById('menuToggle');
 const nav=document.getElementById('nav');
-let language='en';
+let language='ar';
 function setLanguage(next){
  language=next;
  body.lang=next;
@@ -14,6 +14,7 @@ function setLanguage(next){
  langToggle.textContent=next==='en'?'عربي':'English';
  langToggle.setAttribute('aria-label',next==='en'?'Switch to Arabic':'Switch to English');
 }
+setLanguage('ar');
 langToggle.addEventListener('click',()=>setLanguage(language==='en'?'ar':'en'));
 themeToggle.addEventListener('click',()=>{body.classList.toggle('dark');themeToggle.textContent=body.classList.contains('dark')?'☀':'◐';});
 menuToggle.addEventListener('click',()=>{nav.classList.toggle('open');menuToggle.textContent=nav.classList.contains('open')?'×':'☰';});
